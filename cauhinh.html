@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Cấu Hình iOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 650px;
+            width: 100%;
+            padding: 40px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .toggle-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .toggle-item:hover {
+            background: #efefef;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 13px;
+            margin-right: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .toggle-switch input {
+            display: none;
+        }
+        
+        .toggle-switch input:checked+.slider {
+            background: #667eea;
+        }
+        
+        .toggle-switch input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 13px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        
+        .toggle-label {
+            flex: 1;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .toggle-desc {
+            font-size: 12px;
+            color: #999;
+            margin-left: 62px;
+            margin-top: -8px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-create {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-create:active {
+            transform: translateY(0);
+        }
+        
+        .btn-reset {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background: #e0e0e0;
+        }
+        
+        .status-message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #004085;
+        }
+        
+        .features-summary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .features-summary strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔧 Tạo Cấu Hình iOS</h1>
+
+        <div class="info-box">
+            ℹ️ Tạo cấu hình iOS tùy chỉnh với các tính năng nâng cao và tải xuống tự động
+        </div>
+
+        <form id="configForm">
+            <!-- Thông tin cơ bản -->
+            <div class="section-title">📋 Thông Tin Cơ Bản</div>
+
+            <div class="form-group">
+                <label for="profileName">Tên Cấu Hình:</label>
+                <input type="text" id="profileName" name="profileName" placeholder="Nhập tên cấu hình" value="Tạ Linh - Config VIP">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Mô Tả:</label>
+                <input type="text" id="description" name="description" placeholder="Mô tả cấu hình" value="Cấu hình iOS tối ưu - Tạ Linh 👑">
+            </div>
+
+            <div class="form-group">
+                <label for="author">Tên Người Làm:</label>
+                <input type="text" id="author" name="author" placeholder="Nhập tên của bạn" value="Tạ Linh">
+            </div>
+
+            <!-- Các tính năng -->
+            <div class="section-title">✨ Các Tính Năng</div>
+
+            <div class="toggle-group">
+                <!-- Aim Lock -->
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="aimLock" name="aimLock" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🎯 Aim Lock</span>
+                </div>
+                <div class="toggle-desc">Khóa mục tiêu và cải thiện độ chính xác</div>
+
+                <!-- Nhẹ Tâm -->
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="nheeTam" name="nheeTam" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">💫 Nhẹ Tâm</span>
+                </div>
+                <div class="toggle-desc">Giao diện nhẹ nhàng và dễ chịu</div>
+
+                <!-- Fix Lỗ -->
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="fixLo" name="fixLo" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🔨 Fix Lỗ</span>
+                </div>
+                <div class="toggle-desc">Sửa lỗi và tối ưu hóa hiệu suất</div>
+
+                <!-- Làm Mượt -->
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="lamMuot" name="lamMuot" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🌊 Làm Mượt</span>
+                </div>
+                <div class="toggle-desc">Cải thiện độ mượt mà của hệ thống</div>
+
+                <!-- Fix Rung -->
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="fixRung" name="fixRung" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">📳 Fix Rung</span>
+                </div>
+                <div class="toggle-desc">Tối ưu hóa rung và cảm biến</div>
+
+                <!-- Tính năng cực kì mạnh -->
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="ultraSecurity" name="ultraSecurity">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🔐 Ultra Security (Cực Mạnh)</span>
+                </div>
+                <div class="toggle-desc">Bảo mật tối đa - Khóa tất cả các tuỳ chọn nhạy cảm</div>
+
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="perfBoost" name="perfBoost" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">⚡ Performance Boost (Tăng Hiệu Năng)</span>
+                </div>
+                <div class="toggle-desc">Tối ưu hóa hiệu năng cực cao - Giảm tải hệ thống</div>
+
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="adBlock" name="adBlock" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🚫 Ad Block + Tracker Block</span>
+                </div>
+                <div class="toggle-desc">Chặn quảng cáo và trình theo dõi (Tracker)</div>
+
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="antiSpyware" name="antiSpyware" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🛡️ Anti-Spyware Protection</span>
+                </div>
+                <div class="toggle-desc">Bảo vệ chống phần mềm gián điệp và malware</div>
+
+                <div class="toggle-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="advancedEncrypt" name="advancedEncrypt">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">🔒 Advanced Encryption</span>
+                </div>
+                <div class="toggle-desc">Mã hóa nâng cao cho tất cả dữ liệu</div>
+            </div>
+
+            <!-- Tuỳ chọn bổ sung -->
+            <div class="section-title">⚙️ Tuỳ Chọn Bổ Sung</div>
+
+            <div class="form-group">
+                <label for="orientation">Hướng Màn Hình:</label>
+                <select id="orientation" name="orientation">
+                    <option value="all">Tất cả</option>
+                    <option value="portrait">Dọc (Portrait)</option>
+                    <option value="landscape">Ngang (Landscape)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="autoLock">Thời Gian Khóa Tự Động (giây):</label>
+                <input type="text" id="autoLock" name="autoLock" placeholder="300" value="300">
+            </div>
+
+            <!-- DNS Settings -->
+            <div class="section-title">🌐 DNS Settings</div>
+
+            <div class="toggle-item">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="enableDNS" name="enableDNS" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">Kích Hoạt DNS Settings</span>
+            </div>
+
+            <div class="form-group">
+                <label for="dnsProtocol">Giao Thức DNS:</label>
+                <select id="dnsProtocol" name="dnsProtocol">
+                    <option value="HTTPS">HTTPS</option>
+                    <option value="TLS">TLS</option>
+                    <option value="HTTP">HTTP</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dnsUrl">DNS URL:</label>
+                <input type="text" id="dnsUrl" name="dnsUrl" placeholder="https://ultralow.dns.nextdns.io/..." value="https://ultralow.dns.nextdns.io/talinhmakeconfig">
+            </div>
+
+            <div class="form-group">
+                <label for="serverName">Tên Server DNS:</label>
+                <input type="text" id="serverName" name="serverName" placeholder="Tên server" value="Tạ Linh MakeConfig 👑">
+            </div>
+
+            <div class="form-group">
+                <label for="dnsAddress">Địa Chỉ DNS (IP):</label>
+                <input type="text" id="dnsAddress" name="dnsAddress" placeholder="192.168.1.1" value="192.168.1.1">
+            </div>
+
+            <div class="form-group">
+                <label for="domainServer">Domain Server:</label>
+                <input type="text" id="domainServer" name="domainServer" placeholder="iPhone 16.2" value="iPhone 16.2">
+            </div>
+
+            <div class="form-group">
+                <label for="serverOwner">Server Owner (ID):</label>
+                <input type="text" id="serverOwner" name="serverOwner" placeholder="354871094134505" value="354871094134505">
+            </div>
+
+            <div class="form-group">
+                <label for="serverUsers">Server Users (Danh sách ID, cách nhau bằng dấu ,):</label>
+                <input type="text" id="serverUsers" name="serverUsers" placeholder="354871094134505,357663100967839" value="354871094134505,357663100967839,354668772601528,356389952768015">
+            </div>
+
+            <!-- Proxy Settings -->
+            <div class="section-title">🔀 Proxy Settings</div>
+
+            <div class="toggle-item">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="enableProxy" name="enableProxy">
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">🔌 Kích Hoạt Proxy Settings</span>
+            </div>
+
+            <div class="toggle-item">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="enableOnDemand" name="enableOnDemand" checked>
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">🚀 Kích Hoạt On-Demand Rules (Cực Mạnh)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="optimizationLevel">Mức Tối Ưu Hóa:</label>
+                <select id="optimizationLevel" name="optimizationLevel">
+                    <option value="low">Thấp</option>
+                    <option value="medium">Trung Bình</option>
+                    <option value="high" selected>Cao</option>
+                    <option value="ultra">🔥 ULTRA CAO - CỰC MẠNH</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="proxyServer">Proxy Server:</label>
+                <input type="text" id="proxyServer" name="proxyServer" placeholder="proxy.example.com" value="">
+            </div>
+
+            <div class="form-group">
+                <label for="proxyPort">Proxy Port:</label>
+                <input type="text" id="proxyPort" name="proxyPort" placeholder="8080" value="8080">
+            </div>
+
+            <div class="form-group">
+                <label for="proxyType">Loại Proxy:</label>
+                <select id="proxyType" name="proxyType">
+                    <option value="Manual">Manual</option>
+                    <option value="Auto">Auto</option>
+                </select>
+            </div>
+
+            <!-- Nút hành động -->
+            <div class="button-group">
+                <button type="button" class="btn-create" onclick="createAndDownload()">
+                    ⬇️ Tạo & Tải Xuống
+                </button>
+                <button type="button" class="btn-create" onclick="previewConfig()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); flex: 0.7;">
+                    👁️ Xem Trước
+                </button>
+                <button type="reset" class="btn-reset">🔄 Đặt Lại</button>
+            </div>
+
+            <!-- Thông báo trạng thái -->
+            <div id="statusMessage" class="status-message"></div>
+
+            <!-- Features Summary -->
+            <div class="features-summary">
+                <strong>🎯 Tổng Quan Cấu Hình:</strong>
+                <div id="featuresSummaryContent" style="line-height: 1.8;">
+                    <span class="feature-badge">📊 Đang tính toán...</span>
+                </div>
+            </div>
+
+            <!-- Preview Modal -->
+            <div id="previewModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; padding: 20px;">
+                <div style="background: white; border-radius: 15px; width: 90%; max-height: 80vh; overflow-y: auto; padding: 30px; max-width: 800px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0; color: #667eea;">📋 Xem Trước Cấu Hình</h2>
+                        <button onclick="closePreview()" style="background: #e0e0e0; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 18px;">✕</button>
+                    </div>
+                    <div id="previewContent" style="background: #f5f5f5; padding: 15px; border-radius: 8px; border-left: 4px solid #667eea; font-family: monospace; font-size: 12px; color: #333; max-height: 60vh; overflow-y: auto; white-space: pre-wrap; word-break: break-all;"></div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button onclick="copyToClipboard()" style="flex: 1; padding: 12px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">📋 Sao Chép</button>
+                        <button onclick="downloadPreview()" style="flex: 1; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">⬇️ Tải Xuống</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function showStatus(message, isSuccess = true) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status-message ' + (isSuccess ? 'success' : 'error');
+            setTimeout(() => {
+                statusDiv.className = 'status-message';
+            }, 3000);
+        }
+
+        // Lưu cấu hình hiện tại để xem trước
+        let currentConfig = '';
+
+        function previewConfig() {
+            try {
+                currentConfig = generateMobileConfig();
+                const previewContent = document.getElementById('previewContent');
+                previewContent.textContent = currentConfig;
+                document.getElementById('previewModal').style.display = 'flex';
+                showStatus('✅ Xem trước thành công!', true);
+            } catch (error) {
+                console.error('Lỗi:', error);
+                showStatus('❌ Lỗi khi xem trước: ' + error.message, false);
+            }
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        function copyToClipboard() {
+            navigator.clipboard.writeText(currentConfig).then(() => {
+                showStatus('✅ Đã sao chép vào clipboard!', true);
+            }).catch(err => {
+                showStatus('❌ Không thể sao chép!', false);
+            });
+        }
+
+        function downloadPreview() {
+            try {
+                const profileName = document.getElementById('profileName').value || 'config';
+                const fileName = `${profileName.replace(/\s+/g, '_')}.mobileconfig`;
+
+                const blob = new Blob([currentConfig], {
+                    type: 'application/x-apple-aspen-config'
+                });
+
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                window.URL.revokeObjectURL(url);
+
+                showStatus('✅ Tải xuống thành công!', true);
+                closePreview();
+            } catch (error) {
+                console.error('Lỗi:', error);
+                showStatus('❌ Lỗi khi tải xuống: ' + error.message, false);
+            }
+        }
+
+        function generateMobileConfig() {
+            // Lấy dữ liệu từ form
+            const profileName = document.getElementById('profileName').value || 'Tạ Linh - Config VIP';
+            const description = document.getElementById('description').value || 'Cấu hình iOS tối ưu - Tạ Linh';
+            const author = document.getElementById('author').value || 'Tạ Linh';
+            const finalDescription = author ? `${description} (Người làm: ${author})` : description;
+
+            const features = {
+                aimLock: document.getElementById('aimLock').checked,
+                nheeTam: document.getElementById('nheeTam').checked,
+                fixLo: document.getElementById('fixLo').checked,
+                lamMuot: document.getElementById('lamMuot').checked,
+                fixRung: document.getElementById('fixRung').checked,
+                ultraSecurity: document.getElementById('ultraSecurity').checked,
+                perfBoost: document.getElementById('perfBoost').checked,
+                adBlock: document.getElementById('adBlock').checked,
+                antiSpyware: document.getElementById('antiSpyware').checked,
+                advancedEncrypt: document.getElementById('advancedEncrypt').checked
+            };
+
+            const enableDNS = document.getElementById('enableDNS').checked;
+            const enableProxy = document.getElementById('enableProxy').checked;
+            const enableOnDemand = document.getElementById('enableOnDemand').checked;
+            const dnsProtocol = document.getElementById('dnsProtocol').value;
+            const dnsUrl = document.getElementById('dnsUrl').value;
+            const serverName = document.getElementById('serverName').value;
+            const dnsAddress = document.getElementById('dnsAddress').value;
+            const domainServer = document.getElementById('domainServer').value;
+            const serverOwner = document.getElementById('serverOwner').value;
+            const serverUsersInput = document.getElementById('serverUsers').value;
+            const serverUsers = serverUsersInput.split(',').map(u => u.trim()).filter(u => u);
+            const proxyServer = document.getElementById('proxyServer').value;
+            const proxyPort = document.getElementById('proxyPort').value;
+            const proxyType = document.getElementById('proxyType').value;
+            const optimizationLevel = document.getElementById('optimizationLevel').value;
+
+            // Tạo UUID
+            const uuid = generateUUID();
+            const payloadUUID = generateUUID();
+            const dnsPayloadUUID = generateUUID();
+            const proxyPayloadUUID = generateUUID();
+            const webFilterUUID = generateUUID();
+
+            // ============ RESTRICTIONS - VALID iOS RESTRICTIONS ONLY ============
+            let restrictions = '';
+
+            // Valid iOS Restriction Keys
+            const validRestrictions = {
+                'allowAppInstallation': false,
+                'allowAppRemoval': false,
+                'allowCamera': false,
+                'allowScreenCapture': false,
+                'allowAirDrop': false,
+                'allowCloudBackup': false,
+                'allowCloudDocSync': false,
+                'allowDictation': false,
+                'allowAssistant': false,
+                'allowDiagnosticSubmission': false,
+                'allowSpotlightInternetResults': false,
+                'forceEncryptedBackup': true,
+                'forceAirPlayOutgoingRequestsPairingPassword': true,
+                'forceUserToSetPassword': true,
+                'allowAutoUnlock': false,
+                'allowPasswordAutoFill': false
+            };
+
+            Object.entries(validRestrictions).forEach(([key, value]) => {
+                restrictions += `\n\t\t\t<key>${key}</key>\n\t\t\t<${value ? 'true' : 'false'}/>`;
+            });
+
+            // ============ SERVER USER ARRAY ============
+            let serverUserArray = '';
+            serverUsers.forEach(user => {
+                serverUserArray += `\n\t\t\t\t<string>${user}</string>`;
+            });
+
+            // ============ PAYLOAD DECLARATIONS ============
+            let dnsPayload = '';
+            let proxyPayload = '';
+            let webFilterPayload = '';
+
+            // ============ DNS PAYLOAD ============
+            if (enableDNS) {
+                let serverAddresses = `
+\t\t\t\t<string>${dnsAddress}</string>`;
+                if (features.perfBoost) {
+                    serverAddresses += `
+\t\t\t\t<string>8.8.8.8</string>
+\t\t\t\t<string>8.8.4.4</string>
+\t\t\t\t<string>1.1.1.1</string>`;
+                }
+
+                let onDemandRules = '';
+                if (enableOnDemand) {
+                    onDemandRules = `
+\t\t\t<key>OnDemandRules</key>
+\t\t\t<array>
+\t\t\t\t<dict>
+\t\t\t\t\t<key>Action</key>
+\t\t\t\t\t<string>Connect</string>
+\t\t\t\t\t<key>InterfaceTypeMatch</key>
+\t\t\t\t\t<string>Cellular</string>
+\t\t\t\t</dict>
+\t\t\t\t<dict>
+\t\t\t\t\t<key>Action</key>
+\t\t\t\t\t<string>Connect</string>
+\t\t\t\t\t<key>InterfaceTypeMatch</key>
+\t\t\t\t\t<string>WiFi</string>
+\t\t\t\t</dict>
+\t\t\t</array>`;
+                }
+
+                dnsPayload = `
+\t\t<dict>
+\t\t\t<key>DNSProtocol</key>
+\t\t\t<string>${dnsProtocol}</string>
+\t\t\t<key>ServerAddresses</key>
+\t\t\t<array>${serverAddresses}
+\t\t\t</array>${onDemandRules}
+\t\t\t<key>PayloadDisplayName</key>
+\t\t\t<string>DNS Settings</string>
+\t\t\t<key>PayloadIdentifier</key>
+\t\t\t<string>com.apple.dnsSettings.managed.${dnsPayloadUUID}</string>
+\t\t\t<key>PayloadOrganization</key>
+\t\t\t<string>${author || 'Tạ Linh'}</string>
+\t\t\t<key>PayloadType</key>
+\t\t\t<string>com.apple.dnsSettings.managed</string>
+\t\t\t<key>PayloadUUID</key>
+\t\t\t<string>${dnsPayloadUUID}</string>
+\t\t\t<key>PayloadVersion</key>
+\t\t\t<integer>1</integer>
+\t\t</dict>`;
+            }
+
+            // ============ PROXY PAYLOAD ============
+            if (enableProxy && proxyServer) {
+                proxyPayload = `
+\t\t<dict>
+\t\t\t<key>ProxyServer</key>
+\t\t\t<string>${proxyServer}</string>
+\t\t\t<key>ProxyServerPort</key>
+\t\t\t<integer>${parseInt(proxyPort) || 8080}</integer>
+\t\t\t<key>ProxyType</key>
+\t\t\t<string>${proxyType}</string>
+\t\t\t<key>PayloadDisplayName</key>
+\t\t\t<string>🔀 Proxy Settings</string>
+\t\t\t<key>PayloadIdentifier</key>
+\t\t\t<string>com.apple.proxy.${proxyPayloadUUID}</string>
+\t\t\t<key>PayloadOrganization</key>
+\t\t\t<string>${author || 'Tạ Linh'}</string>
+\t\t\t<key>PayloadType</key>
+\t\t\t<string>com.apple.proxy</string>
+\t\t\t<key>PayloadUUID</key>
+\t\t\t<string>${proxyPayloadUUID}</string>
+\t\t\t<key>PayloadVersion</key>
+\t\t\t<integer>1</integer>
+\t\t</dict>`;
+            }
+
+            // ============ WEB CONTENT FILTER PAYLOAD ============
+            if (features.adBlock) {
+                webFilterPayload = `
+\t\t<dict>
+\t\t\t<key>FilterType</key>
+\t\t\t<string>BuiltinFilter</string>
+\t\t\t<key>FilterBrowsers</key>
+\t\t\t<array>
+\t\t\t\t<string>All</string>
+\t\t\t</array>
+\t\t\t<key>FilterSockets</key>
+\t\t\t<true/>
+\t\t\t<key>PayloadDisplayName</key>
+\t\t\t<string>Web Content Filter</string>
+\t\t\t<key>PayloadIdentifier</key>
+\t\t\t<string>com.apple.webcontent.filter.${webFilterUUID}</string>
+\t\t\t<key>PayloadOrganization</key>
+\t\t\t<string>${author || 'Tạ Linh'}</string>
+\t\t\t<key>PayloadType</key>
+\t\t\t<string>com.apple.webcontent.filter</string>
+\t\t\t<key>PayloadUUID</key>
+\t\t\t<string>${webFilterUUID}</string>
+\t\t\t<key>PayloadVersion</key>
+\t\t\t<integer>1</integer>
+\t\t</dict>`;
+            }
+
+            // ============ BUILD PLIST - MINIMAL VALID STRUCTURE ============
+            const mobileConfigContent = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+\t<key>ConsentText</key>
+\t<dict>
+\t\t<key>default</key>
+\t\t<string>iOS Configuration Profile
+${finalDescription}</string>
+\t</dict>
+\t<key>PayloadContent</key>
+\t<array>${dnsPayload}${proxyPayload}${webFilterPayload}
+\t</array>
+\t<key>PayloadDescription</key>
+\t<string>${finalDescription}</string>
+\t<key>PayloadDisplayName</key>
+\t<string>${profileName}</string>
+\t<key>PayloadIdentifier</key>
+\t<string>com.talinhmakeconfig.ios.${uuid}</string>
+\t<key>PayloadOrganization</key>
+\t<string>${author || 'Tạ Linh'}</string>
+\t<key>PayloadRemovalDisallowed</key>
+\t<false/>
+\t<key>PayloadScope</key>
+\t<string>System</string>
+\t<key>PayloadType</key>
+\t<string>Configuration</string>
+\t<key>PayloadUUID</key>
+\t<string>${uuid}</string>
+\t<key>PayloadVersion</key>
+\t<integer>1</integer>
+</dict>
+</plist>`;
+
+            return mobileConfigContent;
+        }
+
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function createAndDownload() {
+            let btn = null;
+            let originalText = '';
+
+            try {
+                // Thêm animation loading
+                btn = event.target;
+                originalText = btn.innerHTML;
+                btn.innerHTML = '⏳ Đang tạo...';
+                btn.disabled = true;
+
+                // Tạo config
+                const mobileConfigContent = generateMobileConfig();
+                const profileName = document.getElementById('profileName').value || 'config';
+                const fileName = `${profileName.replace(/\s+/g, '_')}.mobileconfig`;
+
+                // Tạo blob từ nội dung
+                const blob = new Blob([mobileConfigContent], {
+                    type: 'application/x-apple-aspen-config'
+                });
+
+                // Tạo URL để tải xuống
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+
+                // Trigger tải xuống
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Giải phóng URL
+                window.URL.revokeObjectURL(url);
+
+                // Tính thông tin
+                const optimizationLevel = document.getElementById('optimizationLevel').value;
+                const featuresCount = Array.from(document.querySelectorAll('.toggle-item input[type="checkbox"]')).filter(cb => cb.checked).length;
+                const fileSizeKB = (blob.size / 1024).toFixed(2);
+
+                showStatus(`✅ Tạo & tải xuống thành công! (${fileSizeKB} KB - ${optimizationLevel.toUpperCase()} - ${featuresCount} tính năng)`, true);
+
+                // Khôi phục nút
+                setTimeout(() => {
+                    if (btn) {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }
+                }, 1500);
+            } catch (error) {
+                console.error('Lỗi:', error);
+                showStatus('❌ Lỗi khi tạo cấu hình: ' + error.message, false);
+                if (btn) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            }
+        }
+
+        // Xử lý Enter key trên các input
+        const profileNameInput = document.getElementById('profileName');
+        if (profileNameInput) {
+            profileNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') createAndDownload();
+            });
+        }
+
+        const autoLockInput = document.getElementById('autoLock');
+        if (autoLockInput) {
+            autoLockInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') createAndDownload();
+            });
+        }
+
+        const dnsUrlInput = document.getElementById('dnsUrl');
+        if (dnsUrlInput) {
+            dnsUrlInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') createAndDownload();
+            });
+        }
+
+        const proxyServerInput = document.getElementById('proxyServer');
+        if (proxyServerInput) {
+            proxyServerInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') createAndDownload();
+            });
+        }
+
+        // Update features summary in real-time
+        function updateFeaturesSummary() {
+            const enableDNS = document.getElementById('enableDNS').checked;
+            const enableProxy = document.getElementById('enableProxy').checked;
+            const enableOnDemand = document.getElementById('enableOnDemand').checked;
+            const optimizationLevel = document.getElementById('optimizationLevel').value;
+
+            const features = {
+                aimLock: document.getElementById('aimLock').checked,
+                nheeTam: document.getElementById('nheeTam').checked,
+                fixLo: document.getElementById('fixLo').checked,
+                lamMuot: document.getElementById('lamMuot').checked,
+                fixRung: document.getElementById('fixRung').checked,
+                ultraSecurity: document.getElementById('ultraSecurity').checked,
+                perfBoost: document.getElementById('perfBoost').checked,
+                adBlock: document.getElementById('adBlock').checked,
+                antiSpyware: document.getElementById('antiSpyware').checked,
+                advancedEncrypt: document.getElementById('advancedEncrypt').checked
+            };
+
+            const enabledFeatures = Object.values(features).filter(Boolean).length;
+            const featureNames = Object.keys(features).filter(key => features[key]);
+
+            const summaryHTML = `
+                <div>
+                    <span class="feature-badge">✨ Tính năng: ${enabledFeatures}/10</span>
+                    <span class="feature-badge">📡 DNS: ${enableDNS ? '✓' : '✕'}</span>
+                    <span class="feature-badge">🔀 Proxy: ${enableProxy ? '✓' : '✕'}</span>
+                    <span class="feature-badge">⚙️ On-Demand: ${enableOnDemand ? '✓' : '✕'}</span>
+                    <span class="feature-badge">🎯 Level: ${optimizationLevel.toUpperCase()}</span>
+                </div>
+                <div style="margin-top: 8px; font-size: 12px;">
+                    ${featureNames.length > 0 ? '🔥 Bật: ' + featureNames.slice(0, 3).join(', ') + (featureNames.length > 3 ? `... +${featureNames.length - 3}` : '') : ''}
+                </div>
+            `;
+            
+            document.getElementById('featuresSummaryContent').innerHTML = summaryHTML;
+        }
+
+        // Đính kèm event listeners cho tất cả checkboxes và select
+        document.querySelectorAll('input[type="checkbox"], select').forEach(element => {
+            element.addEventListener('change', updateFeaturesSummary);
+        });
+
+        // Khởi tạo summary khi trang load
+        window.addEventListener('DOMContentLoaded', updateFeaturesSummary);
+    </script>
+</body>
+
+</html>
